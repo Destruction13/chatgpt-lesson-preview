@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Готовим ChatGPT к работе · Урок 01 с Даней</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='8' fill='%23090a0d'/%3E%3Cpath d='M4 31l12-20h9L13 31zm13 0 12-20h9L26 31z' fill='%23ffb422'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="cinema.css">
+  <script defer src="lesson-data.js"></script>
+  <script defer src="notes.js"></script>
+  <script defer src="cinema.js?v=circle1"></script>
+</head>
+<body>
+  <main id="cinema" class="watch-player" aria-labelledby="episode-title">
+    <header class="watch-head">
+      <h1 class="watch-title" id="episode-title">
+        <b><svg viewBox="0 0 37 20" fill="currentColor" aria-hidden="true"><path d="M0 20 12 0h10L10 20zm15 0L27 0h10L25 20z"/></svg>Урок 01</b>
+        <span>Готовим ChatGPT к работе</span>
+      </h1>
+      <div class="watch-controls">
+        <button type="button" id="film-tips" aria-pressed="true" aria-label="Ссылки на видео" title="Показывать ссылки во время урока">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 15.5C8.8 13 5 12 5 7.9a7 7 0 0 1 14 0C19 12 15.2 13 15.2 15.5zM9 19h6m-5 3h4"/></svg>
+          <span>Ссылки на видео</span>
+        </button>
+        <button type="button" id="film-cc" aria-pressed="false" aria-label="Субтитры" title="Русские субтитры">
+          <svg viewBox="0 0 26 22" aria-hidden="true"><rect x="1" y="2" width="24" height="18" rx="3"/><path d="M5 10h3m4 0h8M5 15h8m4 0h4"/></svg>
+          <span>Субтитры</span>
+        </button>
+        <button type="button" id="film-menu" aria-controls="film-panel" aria-expanded="false" aria-label="Главы" title="Главы">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h13M9 12h13M9 19h13M2 5h1M2 12h1M2 19h1"/></svg>
+          <span>Главы</span>
+        </button>
+        <button type="button" id="film-notes" aria-controls="film-panel" aria-expanded="false" aria-label="Заметка" title="Добавить заметку или закладку">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l4-1L22 5l-3-3-9 9z"/></svg>
+          <span>Заметка</span>
+        </button>
+        <button type="button" id="film-fullscreen" aria-label="На весь экран" title="На весь экран" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="watch-body">
+      <section class="watch-picture" aria-label="Урок с Даней">
+        <div class="watch-screen">
+          <video id="film-media" src="lesson-circle.mp4" poster="poster-circle.jpg" controls playsinline preload="metadata" aria-label="Готовим ChatGPT к работе"></video>
+          <button type="button" id="start-film" hidden>
+            <span class="film-circle"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M10 6q0-4 3.5-2l22 13.5q3.5 2.5 0 5l-22 13.5Q10 38 10 34z"/></svg></span>
+            <span id="film-action">Смотреть урок</span>
+            <span id="film-duration"></span>
+          </button>
+          <div class="watch-complete" id="film-complete" hidden>
+            <strong>Урок пройден</strong>
+            <a href="guide.pdf" class="film-primary" target="_blank" rel="noopener noreferrer">Открыть памятку</a>
+            <button type="button" id="film-again">Смотреть ещё раз</button>
+          </div>
+          <div class="watch-complete" id="film-failed" role="alert" hidden>
+            <strong>Видео не загрузилось</strong>
+            <button type="button" id="film-retry" class="film-primary">Попробовать ещё раз</button>
+            <a href="lesson-circle.mp4" target="_blank" rel="noopener noreferrer">Открыть файл отдельно</a>
+          </div>
+        </div>
+        <div id="film-mobile-caption">
+          <time></time>
+          <span></span>
+        </div>
+        <div class="watch-cue" aria-live="polite">
+          <a id="film-tip" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+        <nav class="watch-files" aria-label="Материалы к видео">
+          <button id="film-links" type="button" aria-controls="film-panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-2.5 7-3 3a4.6 4.6 0 0 1-6.5-6.5l3-3m12 5 3-3A4.6 4.6 0 0 0 14.5 5l-3 3"/></svg>
+            <span>Все ссылки</span>
+          </button>
+          <span class="byline">Ведущий — Даня</span>
+          <a id="film-guide" href="guide.pdf" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h6"/></svg>
+            <span>Памятка PDF</span>
+          </a>
+        </nav>
+      </section>
+      <aside id="film-panel" aria-label="Навигация по уроку" hidden>
+        <div role="tablist" aria-label="Разделы плеера" class="watch-tabs">
+          <button type="button" role="tab" id="tab-chapters" aria-controls="film-chapters" aria-selected="true">Главы</button>
+          <button type="button" role="tab" id="tab-links" aria-controls="film-tip-list" aria-selected="false" tabindex="-1">Ссылки</button>
+          <button type="button" role="tab" id="tab-notes" aria-controls="film-notebook" aria-selected="false" tabindex="-1">Заметки</button>
+        </div>
+        <div id="film-chapters" class="watch-list" role="tabpanel" aria-labelledby="tab-chapters"></div>
+        <div id="film-tip-list" class="watch-list" role="tabpanel" aria-labelledby="tab-links" hidden></div>
+        <div id="film-notebook" role="tabpanel" aria-labelledby="tab-notes" hidden>
+          <form id="note-form">
+            <label for="note-text"><span id="note-label">Новая заметка</span> <time id="note-time"></time></label>
+            <textarea id="note-text" rows="3" maxlength="800" placeholder="Что важно запомнить?"></textarea>
+            <div class="note-actions">
+              <button type="submit" id="note-save" disabled>Сохранить</button>
+              <button type="button" id="note-bookmark">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"/></svg>
+                Закладка
+              </button>
+              <button type="button" id="note-cancel" hidden>Отмена</button>
+            </div>
+          </form>
+          <p id="note-status" role="status"></p>
+          <h2>Мои заметки</h2>
+          <div id="note-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
+
